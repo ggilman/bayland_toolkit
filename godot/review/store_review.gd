@@ -25,8 +25,6 @@ func _init(custom_rules: Dictionary = {}) -> void:
 	rules = BaylandReviewTiming.RULES.merged(custom_rules, true)
 	if OS.get_name() in ["Android", "iOS"] and Engine.has_singleton(SINGLETON):
 		_plugin = Engine.get_singleton(SINGLETON)
-		if _plugin.has_signal("review_finished"):
-			_plugin.connect("review_finished", func(ran: bool) -> void: finished.emit(ran))
 
 ## Where note_good_moment keeps the state: its own file on this device (not synced, and not
 ## cleared by an app's Reset progress).
@@ -57,5 +55,13 @@ func good_moment(state: Dictionary, now: float = Time.get_unix_time_from_system(
 	var out := BaylandReviewTiming.note_moment(state, now)
 	if available() and BaylandReviewTiming.should_ask(out, now, rules):
 		out = BaylandReviewTiming.record_ask(out, now)
+		# Connected only for this request, one-shot, and to a method rather than a lambda: Godot drops
+		# a method connection when this object is freed, but a lambda left on the plugin outlives
+		# GDScript, and freeing the plugin at exit then aborted the app (iOS 1.0 build 3, 2026-12-04).
+		if _plugin.has_signal("review_finished") and not _plugin.is_connected("review_finished", _on_review_finished):
+			_plugin.connect("review_finished", _on_review_finished, CONNECT_ONE_SHOT)
 		_plugin.call("requestReview")
 	return out
+
+func _on_review_finished(ran: bool) -> void:
+	finished.emit(ran)
