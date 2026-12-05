@@ -8,7 +8,8 @@ extends RefCounted
 ##     SaveManager.save_game()
 ##
 ## Android: the toolkit's BaylandReview plugin (switch on bayland_toolkit/review/enabled).
-## iOS: a BaylandReview plugin with the same method, built on a Mac (review/ios/README.md).
+## iOS: the BaylandReview iOS plugin with the same method (review/ios/BaylandReview.gdip, in the
+## game's ios/plugins/).
 ## Elsewhere (the editor, desktop) nothing is shown and nothing is recorded, so testing on the
 ## PC never uses up an ask.
 

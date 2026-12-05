@@ -6,7 +6,8 @@ extends EditorPlugin
 ##
 ## Modules:
 ## - review: the store's in-app rating sheet (BaylandStoreReview, review/README.md). Android adds
-##   review/bin/BaylandReview-*.aar and Google Play's review library.
+##   review/bin/BaylandReview-*.aar and Google Play's review library. iOS needs nothing here: the
+##   game copies review/ios/BaylandReview.gdip to its ios/plugins/, which links the xcframework.
 
 const REVIEW_SETTING := "bayland_toolkit/review/enabled"
 

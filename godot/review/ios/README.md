@@ -1,13 +1,17 @@
-# iOS side of the review module (to build on a Mac)
+# iOS side of the review module
 
-Not built yet. It's a Godot 4 iOS plugin named `BaylandReview` with one method,
-`requestReview()`, and the signal `review_finished(ran: bool)`, the same as Android, so
-`BaylandStoreReview` needs no change.
+`BaylandReview.gdip` here is the plugin descriptor each game copies to its `ios/plugins/`, with
+`plugins/BaylandReview=true` in its iOS export preset. It names
+`review/bin/ios/bayland_review.{debug,release}.xcframework`, built from `../ios_src/` by
+`bash ../ios_src/build.sh` on a Mac (against `~/godot-src/4.7.2`, the engine version the games
+use, with an iOS template built once).
 
-- Call `AppStore.requestReview(in: windowScene)` (iOS 16+, StoreKit) or
-  `SKStoreReviewController.requestReview(in:)` on the main thread, then emit
-  `review_finished(true)`; emit `false` when there's no window scene.
-- Apple shows the sheet at most three times in 365 days. It always shows in debug builds
-  (without submitting anything) and never in TestFlight builds.
-- Build it like the other Bayland iOS plugins (see bayland_unity_ads/ios_src), put the
-  `.gdip` and xcframework in this folder, and add it to the export in `../../plugin.gd`.
+The plugin has the Android one's singleton name, `requestReview()` and `review_finished(ran)`,
+so `BaylandStoreReview` needs no change. It calls StoreKit's
+`SKStoreReviewController requestReviewInScene:` (the Objective-C form of
+`AppStore.requestReview(in:)`) in the game's window scene and emits `review_finished(true)`, or
+`false` when there's no window scene.
+
+Apple shows the sheet at most three times in 365 days. It always shows in debug builds (without
+submitting anything) and never in TestFlight builds. Checked in Mineoku on the iPhone simulator,
+2026-12-04.

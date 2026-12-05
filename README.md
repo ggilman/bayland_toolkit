@@ -36,7 +36,12 @@ Or let the module keep the state in its own file on the device (`user://bayland_
 - Android: `review/android_src/` is a Godot 4 (v2) plugin over Google Play's In-App Review
   API. `JAVA_HOME=~/.jdks/temurin-17 ./gradlew assemble` (in `android_src/`) rebuilds
   `review/bin/BaylandReview-{debug,release}.aar`. The export needs the Gradle build.
-- iOS: not built yet; see `godot/review/ios/README.md` (needs a Mac).
+- iOS: the `BaylandReview` iOS plugin (`review/ios_src/`, StoreKit's rating sheet). Copy
+  `godot/review/ios/BaylandReview.gdip` to the game's `ios/plugins/` and set
+  `plugins/BaylandReview=true` in its iOS preset (the gdip assumes the toolkit is mounted at
+  `addons/bayland_toolkit`). `bash godot/review/ios_src/build.sh` (on a Mac, against
+  `~/godot-src/4.7.2`) rebuilds `review/bin/ios/bayland_review.{debug,release}.xcframework`.
+  Apple shows the sheet at most 3 times in 365 days: always in debug builds, never in TestFlight.
 - Elsewhere (editor, desktop) nothing shows and no ask is used up.
 - To test on a phone: Google only shows the sheet for an app installed from Play (internal
   testing works), with an account that hasn't reviewed it yet.
