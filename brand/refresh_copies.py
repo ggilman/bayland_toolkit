@@ -90,6 +90,8 @@ def copies() -> list[tuple[Path, bytes, bool]]:
         for px in (48, 192):
             out.append((images / f"bayland_blue_icon_{px}.png",
                         (ICONS / f"bayland_blue_icon_{px}px.png").read_bytes(), False))
+    else:
+        print(f"  missing  {SITE} (no images folder beside this one)")
     return out
 
 
