@@ -41,7 +41,10 @@ following the recipes above. It needs Pillow:
 
 On a Mac, use `python3` and `python3 -m pip install --user pillow`.
 
-Run it after changing a logo, so no project is left with an old copy, then commit each project's
+The Flutter apps aren't covered: each makes its own splash images and icon from this folder with
+`python tools/brand/make_splash.py`, run in that app.
+
+Run both after changing a logo, so no project is left with an old copy, then commit each project's
 changes there.
 
 After refreshing a game's copies, run `godot --headless --path . --import` in that project and

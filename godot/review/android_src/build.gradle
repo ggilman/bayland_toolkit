@@ -35,10 +35,11 @@ dependencies {
     compileOnly "com.google.android.play:review:$playReviewVersion"
 }
 
+// The .aar files are named after rootProject.name (settings.gradle); ../../plugin.gd expects
+// BaylandReview-{debug,release}.aar.
 tasks.register('copyAars', Copy) {
     from(layout.buildDirectory.dir('outputs/aar'))
     into(layout.projectDirectory.dir('../bin'))
     include('*.aar')
-    rename('android_src-(debug|release).aar', 'BaylandReview-$1.aar')
 }
 tasks.named('assemble') { finalizedBy('copyAars') }

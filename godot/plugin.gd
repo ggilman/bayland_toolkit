@@ -5,7 +5,7 @@ extends EditorPlugin
 ## to an export, so a game carries only the native libraries it uses.
 ##
 ## Modules:
-## - review: the store's in-app rating sheet (BaylandStoreReview, review/README.md). Android adds
+## - review: the store's in-app rating sheet (BaylandStoreReview, see the toolkit's README.md). Android adds
 ##   review/bin/BaylandReview-*.aar and Google Play's review library. iOS needs nothing here: the
 ##   game copies review/ios/BaylandReview.gdip to its ios/plugins/, which links the xcframework.
 

@@ -14,6 +14,7 @@ extends RefCounted
 ## PC never uses up an ask.
 
 ## After a request ran: true if the store's flow ran (it may still have shown nothing).
+## Never emitted when no request was made (the rules said no, or available() is false).
 signal finished(ran: bool)
 
 const SINGLETON := "BaylandReview"

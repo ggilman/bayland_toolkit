@@ -18,7 +18,8 @@ Anything that isn't Godot carries a `.gdignore`, so a game's editor and exports 
 Asks for a rating at good moments only, with the same rules on both platforms: after at least
 5 good moments (the app's own idea of one: a 3-star win, a saved countdown), at least 3 days
 after the first one, at most once every 120 days and 3 times in all. Apps can change the
-numbers. The stores cap how often their sheet really shows, and never say whether the user
+numbers (`BaylandStoreReview.new({"min_moments": 8})`, `StoreReview(rules: ReviewRules(minMoments: 8))`).
+The stores cap how often their sheet really shows, and never say whether the user
 rated. The state is the app's to keep on the device (not synced).
 
 **Godot** (`godot/review/`): `BaylandStoreReview` and the pure `BaylandReviewTiming`.
@@ -42,7 +43,9 @@ Or let the module keep the state in its own file on the device (`user://bayland_
   `addons/bayland_toolkit`). `bash godot/review/ios_src/build.sh` (on a Mac, against
   `~/godot-src/4.7.2`) rebuilds `review/bin/ios/bayland_review.{debug,release}.xcframework`.
   Apple shows the sheet at most 3 times in 365 days: always in debug builds, never in TestFlight.
-- Elsewhere (editor, desktop) nothing shows and no ask is used up.
+- Elsewhere (editor, desktop) nothing shows and no ask is used up. A request that fails on a
+  phone (offline, no Play Store) does use one up; the Flutter package can tell beforehand that
+  the store is missing, and then doesn't.
 - To test on a phone: Google only shows the sheet for an app installed from Play (internal
   testing works), with an account that hasn't reviewed it yet.
 
